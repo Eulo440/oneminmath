@@ -291,3 +291,22 @@ a.btn { text-decoration: none; }
 a.btn.disabled, .btn:disabled { opacity: .5; pointer-events: none; }
 .printbox { border-top: 1px solid var(--line); padding-top: 18px; margin: 8px 0 0; }
 .printbox .subrow { margin-top: 8px; }
+
+/* feedback form (parents & teachers page) */
+.fbcard { margin: 28px 0 8px; padding: 22px; }
+.guide .fbcard h2 { margin-top: 0; }
+.fb-lead { margin-top: 0; }
+.fbcard textarea, .fbcard input[type="email"], .fbcard select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); padding: 10px 12px; width: 100%; max-width: 520px; box-sizing: border-box; }
+.fbcard textarea { max-width: none; min-height: 120px; resize: vertical; }
+.fbcard textarea:focus, .fbcard input:focus, .fbcard select:focus { border-color: var(--accent); outline: none; }
+.fbcard .opt { color: var(--muted); font-weight: 500; }
+.fb-meta { color: var(--muted); font-size: .82rem; text-align: right; margin-top: 4px; }
+.fb-help, .fb-privacy { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+.fb-privacy { margin-top: 14px; }
+.fb-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.fb-error { color: var(--miss); background: var(--miss-soft); border-radius: var(--radius); padding: 10px 12px; margin: 0 0 12px; }
+.fb-actions { margin-top: 4px; }
+.fb-thanks { text-align: center; padding: 12px 0 4px; }
+.fb-thanks h3 { font-size: 1.4rem; margin: 0 0 6px; color: var(--good); }
+.fb-thanks p { margin: 0 0 14px; }
+.fbcard textarea[aria-invalid="true"], .fbcard input[aria-invalid="true"] { border-color: var(--miss); }
