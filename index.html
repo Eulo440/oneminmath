@@ -71,62 +71,24 @@
         <p class="lede">Quick, calm practice for kids and grown-ups. No ads, no prizes, no sign-up.</p>
       </div>
 
-      <div class="setup card">
-        <div class="field">
-          <h2 class="label" id="opLabel">1. Pick an operation</h2>
-          <div class="tiles" role="group" aria-labelledby="opLabel" id="opTiles">
-            <button type="button" class="tile" data-mode="add" aria-pressed="true"><span class="sym" aria-hidden="true">+</span><span>Addition</span></button>
-            <button type="button" class="tile" data-mode="subtract" aria-pressed="false"><span class="sym" aria-hidden="true">−</span><span>Subtraction</span></button>
-            <button type="button" class="tile" data-mode="multiply" aria-pressed="false"><span class="sym" aria-hidden="true">×</span><span>Multiplication</span></button>
-            <button type="button" class="tile" data-mode="divide" aria-pressed="false"><span class="sym" aria-hidden="true">÷</span><span>Division</span></button>
-            <button type="button" class="tile" data-mode="smarty" aria-pressed="false"><span class="sym" aria-hidden="true">±</span><span>Mixed</span></button>
-          </div>
+      <div class="setup card kids">
+        <h2 class="label" id="opLabel">What do you want to practice?</h2>
+        <div class="tiles kidtiles" role="group" aria-labelledby="opLabel" id="opTiles">
+          <button type="button" class="tile" data-mode="add" aria-pressed="true"><span class="sym" aria-hidden="true">+</span><span>Addition</span></button>
+          <button type="button" class="tile" data-mode="subtract" aria-pressed="false"><span class="sym" aria-hidden="true">−</span><span>Subtraction</span></button>
+          <button type="button" class="tile" data-mode="multiply" aria-pressed="false"><span class="sym" aria-hidden="true">×</span><span>Multiplication</span></button>
+          <button type="button" class="tile" data-mode="divide" aria-pressed="false"><span class="sym" aria-hidden="true">÷</span><span>Division</span></button>
+          <button type="button" class="tile mixed-tile" data-mode="smarty" aria-pressed="false"><span class="sym" aria-hidden="true">±</span><span>Mixed</span></button>
         </div>
 
-        <div class="field">
-          <h2 class="label" id="lvlLabel">2. Pick a level</h2>
-          <div class="levels" role="group" aria-labelledby="lvlLabel" id="lvlTiles">
-            <button type="button" class="level" data-level="1" aria-pressed="true"><strong>Level 1</strong><small></small></button>
-            <button type="button" class="level" data-level="2" aria-pressed="false"><strong>Level 2</strong><small></small></button>
-            <button type="button" class="level" data-level="3" aria-pressed="false"><strong>Level 3</strong><small></small></button>
-          </div>
-        </div>
-
-        <div class="field">
-          <h2 class="label" id="numLabel">3. Numbers</h2>
-          <div class="levels nums" role="group" aria-labelledby="numLabel" id="numSeg">
-            <button type="button" class="level" data-numbers="whole" aria-pressed="true"><strong>Whole numbers</strong><small>7 + 5, 8 × 6</small></button>
-            <button type="button" class="level" data-numbers="frac" aria-pressed="false"><strong>Fractions</strong><small>½ + ¼, ¾ × 8</small></button>
-            <button type="button" class="level" data-numbers="dec" aria-pressed="false"><strong>Decimals</strong><small>2.5 + 1.25</small></button>
-          </div>
-        </div>
-
-        <div class="field row">
-          <div id="tableField" hidden>
-            <label class="label" for="tableSelect">Focus on one table <span class="muted">(practice only)</span></label>
-            <select id="tableSelect">
-              <option value="">All tables in this level</option>
-            </select>
-          </div>
-          <div>
-            <span class="label" id="clockLabel">Clock</span>
-            <div class="seg" role="group" aria-labelledby="clockLabel" id="clockSeg">
-              <button type="button" data-clock="timed" aria-pressed="true">1 minute</button>
-              <button type="button" data-clock="practice" aria-pressed="false">Practice (no clock)</button>
-              <button type="button" data-clock="missed" aria-pressed="false">Missed questions</button>
-            </div>
-          </div>
-          <div id="missedField" hidden>
-            <span class="label" id="scopeLabel">Which misses</span>
-            <div class="seg" role="group" aria-labelledby="scopeLabel" id="scopeSeg">
-              <button type="button" data-scope="here" aria-pressed="true">Just this choice</button>
-              <button type="button" data-scope="all" aria-pressed="false">All my misses</button>
-            </div>
-          </div>
+        <div id="presetNote" class="preset-note" role="status" hidden>
+          <p><span class="muted small">Set up by a link:</span> <strong id="presetText"></strong></p>
+          <button type="button" class="link" id="presetReset">Back to normal</button>
         </div>
 
         <button type="button" class="btn primary big" id="startBtn">Start <span class="kbd" aria-hidden="true">Enter</span></button>
         <p class="hint muted" id="setupHint"></p>
+        <p class="grownups"><a href="for-teachers-and-parents/">For parents &amp; teachers</a> <span class="muted small">levels, fractions, decimals, worksheets</span></p>
       </div>
 
       <div class="grid2">
@@ -143,8 +105,8 @@
 
       <section class="about card" aria-labelledby="aboutTitle">
         <h2 id="aboutTitle">Free timed math practice, nothing else</h2>
-        <p>One Minute Math is a free math facts drill that works in any browser, on phones, tablets and computers. Pick an operation, a level and a kind of number, then answer as many problems as you can in 60 seconds. Answers check themselves as you type. Your bests and progress stay on your device. There are no ads, no accounts, no prizes or streaks to chase, just the math.</p>
-        <p>It is the classic &ldquo;mad minute&rdquo; drill from school, made for screens: whole-number facts, fractions and mixed numbers, and decimals, plus a no-clock practice mode, a round of only the questions you missed lately, and printable worksheets with answer keys.</p>
+        <p>One Minute Math is a free math facts drill that works in any browser, on phones, tablets and computers. Pick an operation, then answer as many problems as you can in 60 seconds. Answers check themselves as you type. Your bests and progress stay on your device. There are no ads, no accounts, no prizes or streaks to chase, just the math.</p>
+        <p>It is the classic &ldquo;mad minute&rdquo; drill from school, made for screens: whole-number facts, fractions and mixed numbers, and decimals, plus a no-clock practice mode, a round of only the questions you missed lately, and printable worksheets with answer keys. Parents and teachers can choose levels, number types, round lengths and worksheets on the <a href="for-teachers-and-parents/">parents &amp; teachers page</a>.</p>
         <h3 class="label">Guides and quick starts</h3>
         <ul class="guide-links">
           <li><a href="basic-math-for-kids/">Basic math for kids</a></li>
@@ -261,6 +223,7 @@
   <script src="static/js/problems.js"></script>
   <script src="static/js/store.js"></script>
   <script src="static/js/scores.js"></script>
+  <script src="static/js/sheet.js"></script>
   <script src="static/js/app.js"></script>
   <script data-goatcounter="https://oneminmath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

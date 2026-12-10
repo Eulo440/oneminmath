@@ -134,8 +134,15 @@
 
   // A problem source for one round.
   // weakKeys: array of fact keys the player has missed before for this mode/level.
-  function createSource({ mode, level, numbers = "whole", table = null, weakKeys = [] }) {
-    if (numbers !== "whole") table = null;
+  // fact: add/subtract "one number" family, e.g. 7 + k or (7 + k) − 7 for k = 1..12.
+  // range: [lo, hi] for add/subtract: both numbers come from lo..hi (subtract: bigger minus smaller).
+  // These custom sets are for the parent/teacher panel and are never scored (see app.js).
+  function createSource({ mode, level, numbers = "whole", table = null, weakKeys = [], fact = null, range = null }) {
+    if (numbers !== "whole") { table = null; fact = null; range = null; }
+    if (mode !== "add" && mode !== "subtract") { fact = null; range = null; }
+    if (fact) range = null;
+    const customSet = !!(fact || range);
+    if (customSet) weakKeys = []; // out-of-range facts from earlier rounds must not leak in
     const recent = [];
     const RECENT_MAX = 8;
     const decks = {};
@@ -178,6 +185,18 @@
       return window.some((k) => k === p.key || k === twinKey(p));
     }
 
+    function customProblem(op) {
+      if (fact) {
+        const k = ri(1, 12);
+        if (op === "add") return Math.random() < 0.5 ? mk("add", fact, k) : mk("add", k, fact);
+        return mk("subtract", fact + k, fact);
+      }
+      const [lo, hi] = range;
+      let x = ri(lo, hi), y = ri(lo, hi);
+      for (let t = 0; op === "subtract" && x === y && hi > lo && t < 6; t++) y = ri(lo, hi);
+      return op === "add" ? mk("add", x, y) : mk("subtract", Math.max(x, y), Math.min(x, y));
+    }
+
     function next() {
       const op = nextOp();
       const lvl = levelFor(op);
@@ -188,6 +207,12 @@
         p = parseKey(k);
         const same = p && (numbers === "whole" ? p.op === op : p.kind === numbers && p.sub === OPS[op].sym);
         if (p && (!same || isRecent(p))) p = null;
+      }
+      if (!p && customSet) {
+        for (let tries = 0; tries < 40; tries++) {
+          p = customProblem(op);
+          if (!isRecent(p)) break;
+        }
       }
       if (!p) {
         if (numbers === "whole" && isDeck(op, lvl, mode === "smarty" ? null : table)) p = drawFromDeck(op, lvl);

@@ -246,3 +246,48 @@ a.btn { text-decoration: none; }
 .facts th { background: var(--accent-soft); color: var(--ink); }
 .facts td { color: var(--ink-2); }
 .example { font: 700 1.15rem/1.4 var(--num); color: var(--ink); }
+
+/* kids' home: four big operation buttons, one Start button */
+.setup.kids { padding: 22px 20px; }
+.kids .label { font-size: 1.2rem; margin-bottom: 12px; }
+.tiles.kidtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+@media (min-width: 641px) { .tiles.kidtiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kidtiles .tile { min-height: 112px; font-size: 1.05rem; gap: 4px; }
+.kidtiles .tile .sym { font-size: 3rem; }
+.kidtiles .tile.mixed-tile { grid-column: 1 / -1; flex-direction: row; gap: 10px; min-height: 52px; font-size: .95rem; color: var(--ink-2); }
+.kidtiles .tile.mixed-tile .sym { font-size: 1.5rem; }
+.kids .btn.primary.big { width: 100%; font-size: 1.3rem; min-height: 62px; }
+.kids .hint { text-align: center; }
+.grownups { text-align: center; margin: 14px 0 0; font-size: .95rem; }
+.grownups a { color: var(--ink-2); font-weight: 600; }
+.preset-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--accent-soft); }
+.preset-note p { margin: 0; }
+
+/* parents & teachers page: the set-up panel */
+.guide.wide { max-width: 960px; }
+.guide .panel { margin: 20px 0 8px; padding: 22px; }
+.guide .panel h2 { margin-top: 0; }
+.panel h3.label { font-size: .95rem; margin: 0 0 8px; }
+.panel .field { margin-bottom: 20px; }
+.panel .tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.panel .tile { min-height: 72px; font-size: .88rem; }
+.panel .tile .sym { font-size: 1.6rem; }
+.panel .level small { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .panel .levels { grid-template-columns: 1fr; } .panel .levels .level { min-height: 0; } }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .92rem; cursor: pointer; }
+.chip-btn:hover { border-color: var(--accent); }
+.panel-grid { display: grid; grid-template-columns: 1fr; gap: 0 32px; }
+@media (min-width: 900px) { .panel-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.subrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.subrow label { color: var(--ink-2); font-weight: 600; font-size: .95rem; }
+.panel select, .panel .numin, .linkbox { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius); padding: 9px 12px; }
+.panel select { min-width: 96px; }
+.numin { width: 5.5ch; text-align: center; font-family: var(--num); }
+.linkbox { width: 100%; margin-top: 4px; font-size: .88rem; }
+.summary-box { margin: 4px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--accent-soft); }
+.summary-box p { margin: 0; }
+.summary-box .summary { color: var(--ink); margin: 2px 0 4px; }
+a.btn.disabled, .btn:disabled { opacity: .5; pointer-events: none; }
+.printbox { border-top: 1px solid var(--line); padding-top: 18px; margin: 8px 0 0; }
+.printbox .subrow { margin-top: 8px; }

@@ -6,40 +6,18 @@
   const Store = window.OMM.Store;
   const Scores = window.OMM.Scores;
   const $ = (id) => document.getElementById(id);
-  const ROUND_MS = 60000;
-  const PRACTICE_COUNT = 20;
+  const STD_MS = 60000; // the one round length that counts for bests and the Hall of Fame
 
   const state = {
     mode: "add", level: 1, numbers: "whole", clock: "timed", missedScope: "here", table: null, roundCount: 20, pending: null,
+    roundMs: STD_MS, practiceCount: 20, fact: null, range: null, fromLink: false, beforeRedo: null,
     running: false, locked: false, typed: "", typedD: "", typedW: "", kind: "int", slot: "num",
     problem: null, source: null, correct: 0, attempts: 0, missed: [],
     startAt: 0, endAt: 0, raf: 0, announced: {}, lastRound: null, hofBoard: null
   };
 
   // ---------- helpers ----------
-  function el(tag, attrs = {}, ...kids) {
-    const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
-      if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
-    }
-    for (const k of kids) n.append(k);
-    return n;
-  }
-  // "1/2 + 3/4 = 5/4" -> text with stacked fractions (top number over bottom number)
-  // "94 2/3" (a whole number right before a fraction) is a mixed number: kept together, no gap
-  function mathNodes(str) {
-    const out = [], toks = String(str).split(" ");
-    const fracEl = (m) => el("span", { class: "frac", role: "img", "aria-label": `${m[1]} over ${m[2]}` }, el("span", { class: "fn", text: m[1] }), el("span", { class: "fd", text: m[2] }));
-    for (let i = 0; i < toks.length; i++) {
-      const tok = toks[i];
-      if (i) out.push(document.createTextNode(" "));
-      const m = /^(\d+)\/(\d+)$/.exec(tok), nx = /^(\d+)\/(\d+)$/.exec(toks[i + 1] || "");
-      if (m) out.push(fracEl(m));
-      else if (/^\d+$/.test(tok) && nx) { out.push(el("span", { class: "mixed", "aria-label": `${tok} and ${nx[1]} over ${nx[2]}` }, el("span", { class: "mw", text: tok }), fracEl(nx))); i++; }
-      else out.push(document.createTextNode(tok));
-    }
-    return out;
-  }
+  const { el, mathNodes } = window.OMM.Sheet; // shared with the parents & teachers page
   const kindOf = (numbers) => (numbers === "frac" ? "frac" : numbers === "dec" ? "dec" : "int");
   // bests, history, facts and Hall of Fame use this key; whole numbers keep the original ones (add, divide, …)
   const bm = () => P.boardMode(state.mode, state.numbers);
@@ -62,7 +40,42 @@
     window.scrollTo(0, 0);
   }
   const modeLabel = () => `${labelFor(state.mode, state.numbers)} · Level ${state.level}`;
-  const scored = () => state.clock === "timed" && !state.table;
+  const scored = () => state.clock === "timed" && !state.table && state.roundMs === STD_MS && !state.fact && !state.range;
+  const lenText = (ms) => (ms < 60000 ? `${ms / 1000} seconds` : ms === 60000 ? "1 minute" : `${ms / 60000} minutes`);
+
+  // The kids' page has no level picker. Each operation opens at the level this device played it at last
+  // (from its own saved history), otherwise level 1.
+  function defaultLevel(op) {
+    let best = 1, bt = 0;
+    for (const l of [1, 2, 3]) {
+      const h = Store.history(P.boardMode(op, "whole"), l);
+      const t = h.length ? h[h.length - 1].t || 0 : 0;
+      if (t > bt) { bt = t; best = l; }
+    }
+    return best;
+  }
+  // Anything beyond "an operation at a level, 1 minute, whole numbers" (set from a link or the parents & teachers page)
+  const isCustom = () => state.numbers !== "whole" || !!state.table || !!state.fact || !!state.range || state.clock !== "timed" || state.roundMs !== STD_MS || state.practiceCount !== 20;
+  function summaryText() {
+    const parts = [`${labelFor(state.mode, state.numbers)}, level ${state.level}`];
+    if (state.fact) parts.push(state.mode === "add" ? `${state.fact} + ? facts` : `? − ${state.fact} facts`);
+    else if (state.range) parts.push(`numbers ${state.range[0]} to ${state.range[1]}`);
+    if (state.table) parts.push(`${state.table}s table`);
+    if (state.clock === "practice") parts.push(`practice, ${state.practiceCount} problems, no clock`);
+    else if (state.clock === "missed") parts.push(state.missedScope === "all" ? "all my missed questions" : "missed questions");
+    else if (state.roundMs !== STD_MS) parts.push(lenText(state.roundMs));
+    return parts.join(" · ");
+  }
+  function resetToNormal() {
+    state.numbers = "whole"; state.clock = "timed"; state.table = null; state.fact = null; state.range = null;
+    state.roundMs = STD_MS; state.practiceCount = 20; state.missedScope = "here"; state.beforeRedo = null; state.fromLink = false;
+    state.level = defaultLevel(state.mode);
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (e) { /* ignore */ }
+  }
+  function restoreRedo() {
+    if (!state.beforeRedo) return;
+    state.clock = state.beforeRedo.clock; state.table = state.beforeRedo.table; state.missedScope = state.beforeRedo.scope; state.beforeRedo = null;
+  }
 
   function sparkline(values, best) {
     if (values.length < 2) return el("p", { class: "muted small", text: values.length ? "Play another round to see your trend." : "" });
@@ -86,22 +99,13 @@
   // ---------- home ----------
   function syncSetup() {
     document.querySelectorAll("#opTiles .tile").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
-    document.querySelectorAll("#lvlTiles .level").forEach((b) => {
-      b.setAttribute("aria-pressed", String(+b.dataset.level === state.level));
-      b.querySelector("small").textContent = P.levelText(state.mode, +b.dataset.level, state.numbers);
-    });
-    document.querySelectorAll("#numSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.numbers === state.numbers)));
-    document.querySelectorAll("#clockSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.clock === state.clock)));
     const missed = state.clock === "missed";
-    $("missedField").hidden = !missed;
     const nHere = missedItems("here").length, nAll = missedItems("all").length;
-    document.querySelectorAll("#scopeSeg button").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.scope === state.missedScope));
-      b.textContent = `${b.dataset.scope === "all" ? "All my misses" : "Just this choice"} (${b.dataset.scope === "all" ? nAll : nHere})`;
-    });
+    // a table focus only fits whole-number × and ÷; "one number" and ranges only whole-number + and −
     const tableOk = state.numbers === "whole" && (state.mode === "multiply" || state.mode === "divide");
-    $("tableField").hidden = !tableOk || state.clock === "missed";
-    if (!tableOk) { state.table = null; $("tableSelect").value = ""; }
+    if (!tableOk) state.table = null;
+    const addSub = state.numbers === "whole" && (state.mode === "add" || state.mode === "subtract");
+    if (!addSub) { state.fact = null; state.range = null; }
     const extra = state.numbers === "frac" && state.level === 3 && state.clock !== "missed" ? " Answer in simplest form. Mixed numbers like 3 1/2: whole part in the left box."
       : state.numbers === "frac" ? " Answer in simplest form (1/2, not 2/4). Whole numbers go in the top box."
       : state.numbers === "dec" ? " Use a dot for decimals, like 2.5." : "";
@@ -114,7 +118,13 @@
           : "No missed questions for this choice. Nice! Play a round, or try All my misses.";
     } else $("setupHint").textContent = (scored()
       ? "60 seconds. Answers check themselves as you type."
-      : state.clock === "practice" ? `${PRACTICE_COUNT} problems, no clock. Take your time.` : "Table practice isn't added to your bests.") + extra;
+      : state.clock === "practice" ? `${state.practiceCount} problems, no clock. Take your time.`
+        : state.table ? "Table practice isn't added to your bests."
+          : `${lenText(state.roundMs)}${state.fact || state.range ? ", custom numbers" : ""}. This round isn't added to your bests or the Hall of Fame.`) + extra;
+    // when the page was set up by a link or the parents & teachers page, say what's set (the kids' page has no pickers)
+    const note = isCustom();
+    $("presetNote").hidden = !note;
+    if (note) $("presetText").textContent = summaryText();
     renderProgress();
     loadHof();
   }
@@ -180,16 +190,19 @@
     if (state.clock === "missed") {
       const items = missedItems();
       if (!items.length) { // nothing to redo: say so kindly instead of starting
+        const fromRedo = !!state.beforeRedo; // a "Redo my misses" round that is cleared: go back to the normal setup
+        restoreRedo();
         if (document.body.dataset.view !== "home") { show("home"); syncSetup(); }
+        if (fromRedo) $("setupHint").textContent = "All cleared! Nothing left to redo.";
         $("setupHint").className = "hint notice";
         $("startBtn").focus();
         return;
       }
       missedSrc = P.createMissedSource(items);
     }
-    if (Scores.hasBoard(bm()) && !Scores.readOnly && state.clock === "timed" && !state.table) loadHof(); // fresh top 10 for the initials check
-    state.source = missedSrc || createSource({ mode: state.mode, level: state.level, numbers: state.numbers, table: state.table, weakKeys: Store.weakFacts(bm(), state.level) });
-    state.roundCount = missedSrc ? missedSrc.count : PRACTICE_COUNT;
+    if (Scores.hasBoard(bm()) && !Scores.readOnly && scored()) loadHof(); // fresh top 10 for the initials check
+    state.source = missedSrc || createSource({ mode: state.mode, level: state.level, numbers: state.numbers, table: state.table, fact: state.fact, range: state.range, weakKeys: Store.weakFacts(bm(), state.level) });
+    state.roundCount = missedSrc ? missedSrc.count : state.practiceCount;
     // drawn one ahead so the answer box can change type (whole / fraction / mixed number / decimal)
     // inside the key event that ends the problem before it (phones keep the keyboard up)
     state.pending = state.source.next();
@@ -200,7 +213,7 @@
     show("play");
     answerEls().forEach((x) => { x.value = ""; x.classList.remove("good", "miss"); });
     input().focus({ preventScroll: true }); // inside the user's tap, so iOS/Android open the number keyboard
-    $("timeText").textContent = state.clock === "timed" ? "60" : `0/${state.roundCount}`;
+    $("timeText").textContent = state.clock === "timed" ? String(state.roundMs / 1000) : `0/${state.roundCount}`;
     $("timerFill").style.transform = "scaleX(1)";
     $("timerFill").parentElement.style.visibility = state.clock === "timed" ? "visible" : "hidden";
     $("feedback").textContent = ""; $("tally").textContent = "";
@@ -218,23 +231,23 @@
     state.running = true; state.locked = false;
     focusInput();
     state.startAt = performance.now();
-    state.endAt = state.startAt + ROUND_MS;
+    state.endAt = state.startAt + state.roundMs;
     nextProblem();
     clearTimeout(state.endTimer);
     if (state.clock === "timed") {
       frame();
       // backup in case animation frames pause (busy or hidden tab): the round still ends on time
-      state.endTimer = setTimeout(() => { if (state.running) frame(); }, ROUND_MS + 50);
+      state.endTimer = setTimeout(() => { if (state.running) frame(); }, state.roundMs + 50);
     }
   }
 
   function frame() {
     if (!state.running) return;
     const left = Math.max(0, state.endAt - performance.now());
-    $("timerFill").style.transform = `scaleX(${left / ROUND_MS})`;
+    $("timerFill").style.transform = `scaleX(${left / state.roundMs})`;
     const secs = Math.ceil(left / 1000);
     $("timeText").textContent = String(secs);
-    for (const s of [30, 10]) if (secs === s && !state.announced[s]) { state.announced[s] = true; $("timeAnnounce").textContent = `${s} seconds left`; }
+    for (const s of [30, 10]) if (secs === s && s < state.roundMs / 1000 && !state.announced[s]) { state.announced[s] = true; $("timeAnnounce").textContent = `${s} seconds left`; }
     document.body.classList.toggle("low-time", secs <= 10);
     if (left <= 0) return endRound();
     state.raf = requestAnimationFrame(frame);
@@ -451,7 +464,7 @@
     document.body.classList.remove("low-time");
     Store.saveFacts();
     const durationMs = Math.round(performance.now() - state.startAt);
-    const r = { mode: bm(), op: state.mode, numbers: state.numbers, missedRound: state.clock === "missed" ? state.missedScope : null, level: state.level, score: state.correct, attempts: state.attempts, missed: state.missed.slice(), durationMs, scored: scored() };
+    const r = { mode: bm(), op: state.mode, numbers: state.numbers, missedRound: state.clock === "missed" ? state.missedScope : null, level: state.level, score: state.correct, attempts: state.attempts, missed: state.missed.slice(), durationMs, scored: scored(), clock: state.clock, table: state.table, roundMs: state.roundMs, fact: state.fact, range: state.range };
     r.prevBest = r.scored && r.attempts > 0 ? Store.recordRound(r.mode, r.level, r) : Store.best(r.mode, r.level);
     state.lastRound = r;
     showResults(r); // focuses the initials box (keeping the phone keyboard up) when the score places
@@ -465,13 +478,16 @@
     document.body.classList.remove("low-time");
     Store.saveFacts();
     blurAnswer();
+    restoreRedo();
     show("home"); syncSetup();
   }
 
   // ---------- results ----------
   function showResults(r) {
     show("results");
-    const tag = r.scored ? "1 minute" : r.missedRound ? "missed questions" : state.table ? `${state.table}s table practice` : "practice";
+    const tag = r.scored ? "1 minute" : r.missedRound ? "missed questions" : r.table ? `${r.table}s table practice`
+      : r.fact || r.range ? `custom numbers${r.clock === "timed" && r.roundMs !== STD_MS ? `, ${lenText(r.roundMs)}` : ""}`
+      : r.clock === "timed" && r.roundMs !== STD_MS ? `${lenText(r.roundMs)} practice` : "practice";
     $("resMode").textContent = r.missedRound === "all" ? "All my missed questions" : `${labelFor(r.op, r.numbers)} · Level ${r.level} · ${tag}`;
     $("resScore").textContent = String(r.score);
     const acc = r.attempts ? Math.round((100 * r.score) / r.attempts) : 0;
@@ -569,53 +585,35 @@
     }
   }
 
-  // ---------- printable worksheet ----------
-  function buildSheet(problems, title) {
-    const sheet = $("sheet"); sheet.replaceChildren();
-    const page = (heading, withAnswers) => {
-      const pg = el("div", { class: "page" });
-      pg.append(el("div", { class: "sheet-head" },
-        el("h1", { text: heading }),
-        el("p", { text: withAnswers ? "Answer key" : "Name ____________________   Date __________   Correct ____ / " + problems.length }),
-        ...(problems.some((p) => p.kind === "frac") && !withAnswers ? [el("p", { class: "sheet-note", text: problems.some((p) => p.mixed) ? "Write each answer in simplest form, like 3 1/2 (not 7/2)." : "Write each answer in simplest form." })] : [])));
-      const grid = el("ol", { class: "sheet-grid" + (problems.some((p) => p.kind === "frac") ? " fracs" : "") });
-      problems.forEach((p) => grid.append(el("li", {}, el("span", {}, ...mathNodes(`${p.text} =`), " "), el("span", { class: "blank" }, ...(withAnswers ? mathNodes(String(p.answer)) : [])))));
-      pg.append(grid, el("p", { class: "sheet-foot", text: "oneminmath.com · try it in one minute" }));
-      return pg;
-    };
-    sheet.append(page(title, false), page(title, true));
-  }
+  // ---------- printable worksheet (shared code in sheet.js) ----------
   function printSheet(fromMissed) {
-    let problems = [];
     if (fromMissed && state.lastRound && state.lastRound.missed.length) {
+      const problems = [];
       const base = state.lastRound.missed.map((k) => P.parseKey(k)).filter(Boolean);
       const lr = state.lastRound;
       const src = createSource({ mode: lr.op, level: lr.level, numbers: lr.numbers, weakKeys: lr.missed });
       while (problems.length < 40) problems.push(problems.length % 2 === 0 && base.length ? base[(problems.length / 2) % base.length] : src.next());
-      buildSheet(problems, `Practice sheet: ${labelFor(lr.op, lr.numbers)}, Level ${lr.level}`);
+      window.OMM.Sheet.build([problems], `Practice sheet: ${labelFor(lr.op, lr.numbers)}, Level ${lr.level}`);
+      window.print();
     } else {
-      const src = createSource({ mode: state.mode, level: state.level, numbers: state.numbers, table: state.table });
-      const n = state.numbers === "frac" ? 40 : 60; // stacked fractions need more room on the page
-      for (let i = 0; i < n; i++) problems.push(src.next());
-      buildSheet(problems, `${labelFor(state.mode, state.numbers)}, Level ${state.level}${state.table ? ` (${state.table}s)` : ""}: ${P.levelText(state.mode, state.level, state.numbers)}`);
+      window.OMM.Sheet.print({ mode: state.mode, level: state.level, numbers: state.numbers, table: state.table, fact: state.fact, range: state.range });
     }
-    window.print();
   }
 
   // ---------- wiring ----------
   function wire() {
-    $("opTiles").addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) { state.mode = b.dataset.mode; syncSetup(); } });
-    $("lvlTiles").addEventListener("click", (e) => { const b = e.target.closest(".level"); if (b) { state.level = +b.dataset.level; syncSetup(); } });
-    $("numSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.numbers = b.dataset.numbers; syncSetup(); } });
-    $("clockSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.clock = b.dataset.clock; syncSetup(); } });
-    const sel = $("tableSelect");
-    for (let t = 2; t <= 12; t++) sel.append(el("option", { value: String(t), text: `${t}s` }));
-    sel.addEventListener("change", () => { state.table = sel.value ? +sel.value : null; syncSetup(); });
+    $("opTiles").addEventListener("click", (e) => {
+      const b = e.target.closest(".tile"); if (!b) return;
+      const kidMode = !isCustom(); // with no extra settings the level follows the operation (what this device last played)
+      state.mode = b.dataset.mode;
+      if (kidMode && state.numbers === "whole") state.level = defaultLevel(state.mode);
+      syncSetup();
+    });
+    $("presetReset").addEventListener("click", () => { resetToNormal(); syncSetup(); });
     $("startBtn").addEventListener("click", startRound);
-    $("redoBtn").addEventListener("click", () => { state.clock = "missed"; state.missedScope = "here"; state.table = null; startRound(); });
-    $("scopeSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.missedScope = b.dataset.scope; syncSetup(); } });
+    $("redoBtn").addEventListener("click", () => { if (!state.beforeRedo) state.beforeRedo = { clock: state.clock, table: state.table, scope: state.missedScope }; state.clock = "missed"; state.missedScope = "here"; state.table = null; startRound(); });
     $("againBtn").addEventListener("click", startRound);
-    $("menuBtn").addEventListener("click", () => { show("home"); syncSetup(); });
+    $("menuBtn").addEventListener("click", () => { restoreRedo(); show("home"); syncSetup(); });
     $("quitBtn").addEventListener("click", quitRound);
     const ai = input();
     ai.addEventListener("input", onInput);
@@ -688,27 +686,48 @@
     });
   }
 
-  // Optional presets from the address, e.g. ?op=multiply&level=2&numbers=frac&clock=practice&table=7
-  // (used by the guide pages). Anything unknown is ignored, so a bad link just opens the normal setup.
+  // Presets from the address, e.g. ?op=multiply&level=2&numbers=frac&clock=practice&table=7
+  // (guide pages and the parents & teachers page build these links). Anything unknown is ignored,
+  // so a bad link just opens the normal page. Parameters:
+  //   op = add | subtract | multiply | divide | mixed        level = 1 | 2 | 3
+  //   numbers = whole | frac | dec                           clock = timed | practice | missed
+  //   table = 2..12 (× and ÷, whole numbers)                 scope = here | all (missed questions)
+  //   len = 30 | 60 | 120 | 300 (seconds, timed)             count = 10 | 20 | 30 | 50 (practice problems)
+  //   fact = 1..12 (+ and −: "7 + ?" or "? − 7")             range = lo-hi, 0..999 (+ and −: both numbers from lo to hi)
+  // Only plain 1-minute rounds (no table, fact, range or other length) count for bests and the Hall of Fame.
   function applyPreset() {
     let q;
     try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
     const op = { add: "add", subtract: "subtract", multiply: "multiply", divide: "divide", mixed: "smarty", smarty: "smarty" }[q.get("op")];
     if (op) state.mode = op;
     const lvl = +q.get("level");
-    if (lvl === 1 || lvl === 2 || lvl === 3) state.level = lvl;
+    const hasLevel = lvl === 1 || lvl === 2 || lvl === 3;
+    if (hasLevel) state.level = lvl;
     const num = { whole: "whole", frac: "frac", fractions: "frac", dec: "dec", decimals: "dec" }[q.get("numbers")];
     if (num) state.numbers = num;
-    if (q.get("clock") === "practice" || q.get("clock") === "timed") state.clock = q.get("clock");
+    if (["practice", "timed", "missed"].includes(q.get("clock"))) state.clock = q.get("clock");
+    if (q.get("scope") === "all" || q.get("scope") === "here") state.missedScope = q.get("scope");
+    const len = +q.get("len");
+    if ([30, 60, 120, 300].includes(len)) state.roundMs = len * 1000;
+    const cnt = +q.get("count");
+    if ([10, 20, 30, 50].includes(cnt)) state.practiceCount = cnt;
     const t = +q.get("table");
-    if (state.numbers === "whole" && (state.mode === "multiply" || state.mode === "divide") && t >= 2 && t <= 12 && Number.isInteger(t)) {
-      state.table = t; $("tableSelect").value = String(t);
+    if (state.numbers === "whole" && (state.mode === "multiply" || state.mode === "divide") && t >= 2 && t <= 12 && Number.isInteger(t)) state.table = t;
+    if (state.numbers === "whole" && (state.mode === "add" || state.mode === "subtract")) {
+      const f = +q.get("fact");
+      const m = /^(\d{1,3})-(\d{1,3})$/.exec(q.get("range") || "");
+      if (Number.isInteger(f) && f >= 1 && f <= 12) state.fact = f;
+      else if (m && +m[1] < +m[2]) state.range = [+m[1], +m[2]];
     }
+    if (!hasLevel) state.level = state.numbers === "whole" ? defaultLevel(state.mode) : 1;
   }
 
+  // the kids' page opens each operation at the level this device last played (see defaultLevel)
+  state.level = defaultLevel(state.mode);
   wire();
   show("home");
   applyPreset();
   syncSetup();
-  window.OMM.App = { state, endRound }; // exposed for testing
+  // exposed for testing: setup({ mode, level, numbers, clock, table, missedScope, roundMs, practiceCount, fact, range }) sets the round the way a link would
+  window.OMM.App = { state, endRound, sync: syncSetup, setup(o) { Object.assign(state, o); syncSetup(); } };
 })();
