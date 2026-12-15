@@ -26,7 +26,7 @@
   <link rel="manifest" href="../static/site.webmanifest">
   <link rel="stylesheet" href="../static/css/style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "One Minute Math", "item": "https://oneminmath.com/"}, {"@type": "ListItem", "position": 2, "name": "Parents and teachers", "item": "https://oneminmath.com/for-teachers-and-parents/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is One Minute Math really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There are no ads, no paid tier, no accounts and no in-app purchases."}}, {"@type": "Question", "name": "Do students need an account or email?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody signs in. Progress and personal bests are saved only in the browser on that device."}}, {"@type": "Question", "name": "What data does the site collect?", "acceptedAnswer": {"@type": "Answer", "text": "No cookies and no personal data. A privacy-friendly counter (GoatCounter) records anonymous visit totals. The Hall of Fame stores only 3-letter initials and a score, and only if a player chooses to add them. The one exception is the \"Want something added?\" form on this page: it sends only what you type to the site owner, and the email address is optional and used only to reply."}}, {"@type": "Question", "name": "What grades is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Addition and subtraction facts fit grades 1–2, times tables and division grades 3–4, fractions, mixed numbers and decimals grades 4–7, and anyone who wants to stay sharp."}}, {"@type": "Question", "name": "Does it work on Chromebooks, iPads and phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in any modern browser. On phones and tablets the number keyboard opens automatically."}}, {"@type": "Question", "name": "Can I print worksheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any setting prints as a worksheet with an answer key, with a fresh set of problems every time. On the parents and teachers page you can print up to 10 sheets at once, with 20, 40 or 60 problems each."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is One Minute Math really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No ads, no paid tier, no accounts, no in-app purchases."}}, {"@type": "Question", "name": "Do students need an account or email?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nobody signs in. Progress and best scores stay in the browser on that device."}}, {"@type": "Question", "name": "What data does the site collect?", "acceptedAnswer": {"@type": "Answer", "text": "No cookies and no personal data. GoatCounter counts anonymous visits. The Hall of Fame stores only 3-letter initials and a score, and only if a player adds them. The \"Want something added?\" form sends only what you type to the site owner; the email is optional and only used to reply."}}, {"@type": "Question", "name": "What grades is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Addition and subtraction: grades 1–2. Times tables and division: grades 3–4. Fractions, mixed numbers and decimals: grades 4–7. And anyone who wants to stay sharp."}}, {"@type": "Question", "name": "Does it work on Chromebooks, iPads and phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in any modern browser. Phones and tablets open the number keyboard."}}, {"@type": "Question", "name": "Can I print worksheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Print up to 10 sheets at once, with 20, 40 or 60 problems each and answer keys. Every sheet gets new problems."}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,115 +38,117 @@
     <p class="crumbs"><a href="../">One Minute Math</a> › Parents and teachers</p>
     <h1>For parents and teachers</h1>
 
-    <p>One Minute Math is a free fluency tool with nothing in the way: no ads, no logins, no rewards to chase, and no student data. The kids&rsquo; page is just four buttons and Start. This page is where grown-ups choose the details: levels, fractions and decimals, one times table, round length, and printable worksheets. Missing something? <a href="#feedback">Tell us what to add</a>.</p>
-    <section class="card panel" id="panel" aria-labelledby="panelTitle">
-      <h2 id="panelTitle">Set up a round</h2>
-      <p class="muted">Choose what to practice and how, then start a round for a student, copy a link to share, or print worksheets with answer keys. The kids&rsquo; page stays simple; everything here only sets it up for them. Nothing is sent anywhere.</p>
-      <div class="field">
-        <h3 class="label" id="pQuickLabel">Quick starts</h3>
-        <div class="chips-row" role="group" aria-labelledby="pQuickLabel" id="pQuick"><button type="button" class="chip-btn" data-quick="add1">Addition facts to 10</button><button type="button" class="chip-btn" data-quick="sub1">Subtraction within 20</button><button type="button" class="chip-btn" data-quick="plus7">Just the +7s</button><button type="button" class="chip-btn" data-quick="mul2">Times tables 2–10</button><button type="button" class="chip-btn" data-quick="mul3">Tables to 12 × 12</button><button type="button" class="chip-btn" data-quick="seven">Just the 7s</button><button type="button" class="chip-btn" data-quick="div2">Division facts</button><button type="button" class="chip-btn" data-quick="fracAdd">Adding fractions</button><button type="button" class="chip-btn" data-quick="decAdd">Adding decimals</button></div>
-      </div>
-      <div class="panel-grid">
-        <div class="panel-col">
-          <div class="field"><h3 class="label" id="pOpLabel">Operation</h3><div class="tiles" role="group" aria-labelledby="pOpLabel" id="pOp"><button type="button" class="tile" data-mode="add" aria-pressed="false"><span class="sym" aria-hidden="true">+</span><span>Addition</span></button><button type="button" class="tile" data-mode="subtract" aria-pressed="false"><span class="sym" aria-hidden="true">−</span><span>Subtraction</span></button><button type="button" class="tile" data-mode="multiply" aria-pressed="false"><span class="sym" aria-hidden="true">×</span><span>Multiplication</span></button><button type="button" class="tile" data-mode="divide" aria-pressed="false"><span class="sym" aria-hidden="true">÷</span><span>Division</span></button><button type="button" class="tile" data-mode="smarty" aria-pressed="false"><span class="sym" aria-hidden="true">±</span><span>Mixed</span></button></div></div>
-          <div class="field"><h3 class="label" id="pNumLabel">Numbers</h3><div class="levels nums" role="group" aria-labelledby="pNumLabel" id="pNum"><button type="button" class="level" data-numbers="whole" aria-pressed="false"><strong>Whole numbers</strong><small>7 + 5, 8 × 6</small></button><button type="button" class="level" data-numbers="frac" aria-pressed="false"><strong>Fractions</strong><small>½ + ¼, ¾ × 8</small></button><button type="button" class="level" data-numbers="dec" aria-pressed="false"><strong>Decimals</strong><small>2.5 + 1.25</small></button></div></div>
-          <div class="field"><h3 class="label" id="pLvlLabel">Level</h3><div class="levels" role="group" aria-labelledby="pLvlLabel" id="pLvl"><button type="button" class="level" data-level="1" aria-pressed="false"><strong>Level 1</strong><small></small></button><button type="button" class="level" data-level="2" aria-pressed="false"><strong>Level 2</strong><small></small></button><button type="button" class="level" data-level="3" aria-pressed="false"><strong>Level 3</strong><small></small></button></div></div>
-          <div class="field" id="pFocusField">
-            <h3 class="label" id="pFocusLabel">Focus</h3>
-            <div class="seg" role="group" aria-labelledby="pFocusLabel" id="pFocus"><button type="button" data-focus="level" aria-pressed="false">Whole level</button><button type="button" data-focus="table" aria-pressed="false">One times table</button><button type="button" data-focus="fact" aria-pressed="false">One number</button><button type="button" data-focus="range" aria-pressed="false">Custom range</button></div>
-            <div class="subrow" id="pTableRow" hidden><label for="pTable">Times table</label><select id="pTable"><option value="2">2s</option><option value="3">3s</option><option value="4">4s</option><option value="5">5s</option><option value="6">6s</option><option value="7">7s</option><option value="8">8s</option><option value="9">9s</option><option value="10">10s</option><option value="11">11s</option><option value="12">12s</option></select></div>
-            <div class="subrow" id="pFactRow" hidden><label for="pFact" id="pFactLabel">Add this number to others</label><select id="pFact"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
-            <div class="subrow" id="pRangeRow" hidden>
-              <label for="pLo">Numbers from</label><input id="pLo" class="numin" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="10">
-              <label for="pHi">to</label><input id="pHi" class="numin" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="99">
-            </div>
-            <p class="hint notice" id="pRangeErr" role="alert" hidden>Enter two whole numbers from 0 to 999, with the first one smaller.</p>
-          </div>
-        </div>
-        <div class="panel-col">
-          <div class="field"><h3 class="label" id="pClockLabel">Clock</h3><div class="seg" role="group" aria-labelledby="pClockLabel" id="pClock"><button type="button" data-clock="timed" aria-pressed="false">Timed round</button><button type="button" data-clock="practice" aria-pressed="false">Practice (no clock)</button><button type="button" data-clock="missed" aria-pressed="false">Missed questions</button></div></div>
-          <div class="field" id="pLenRow"><h3 class="label" id="pLenLabel">Round length</h3><div class="seg" role="group" aria-labelledby="pLenLabel" id="pLen"><button type="button" data-len="30" aria-pressed="false">30 seconds</button><button type="button" data-len="60" aria-pressed="false">1 minute</button><button type="button" data-len="120" aria-pressed="false">2 minutes</button><button type="button" data-len="300" aria-pressed="false">5 minutes</button></div></div>
-          <div class="field" id="pCountRow" hidden><h3 class="label" id="pCountLabel">Problems</h3><div class="seg" role="group" aria-labelledby="pCountLabel" id="pCount"><button type="button" data-count="10" aria-pressed="false">10</button><button type="button" data-count="20" aria-pressed="false">20</button><button type="button" data-count="30" aria-pressed="false">30</button><button type="button" data-count="50" aria-pressed="false">50</button></div></div>
-          <div class="field" id="pScopeRow" hidden><h3 class="label" id="pScopeLabel">Which misses</h3><div class="seg" role="group" aria-labelledby="pScopeLabel" id="pScope"><button type="button" data-scope="here" aria-pressed="false">Just this choice</button><button type="button" data-scope="all" aria-pressed="false">All of the student&rsquo;s misses</button></div></div>
-          <div class="summary-box" aria-live="polite">
-            <p class="muted small">This setup</p>
+    <p class="lead1">Set it up. Hand it over. Kids just press Start.</p>
+    <div class="ptabs" role="tablist" aria-label="Parents and teachers" hidden><button type="button" role="tab" id="tab-practice" data-tab="practice" aria-controls="practice" aria-selected="false" tabindex="-1">Practice</button><button type="button" role="tab" id="tab-print" data-tab="print" aria-controls="print" aria-selected="false" tabindex="-1">Print</button><button type="button" role="tab" id="tab-tips" data-tab="tips" aria-controls="tips" aria-selected="false" tabindex="-1">Tips</button><button type="button" role="tab" id="tab-ask" data-tab="ask" aria-controls="ask" aria-selected="false" tabindex="-1">Ask us</button></div>
+    <div id="panel">
+    <section class="tp" id="practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0">
+      <h2 class="tp-h">Quick start</h2>
+      <ul class="qs" id="pQuick"><li><a class="qs-go" data-quick="add1" href="../?op=add&amp;level=1"><span class="sym" aria-hidden="true">+</span><span class="qs-t"><strong>Addition</strong><small>Facts to 10 + 10</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="add1" aria-label="Copy link: Addition, Facts to 10 + 10">Copy link</button></li><li><a class="qs-go" data-quick="sub1" href="../?op=subtract&amp;level=1"><span class="sym" aria-hidden="true">−</span><span class="qs-t"><strong>Subtraction</strong><small>Facts within 20</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="sub1" aria-label="Copy link: Subtraction, Facts within 20">Copy link</button></li><li><a class="qs-go" data-quick="mul2" href="../?op=multiply&amp;level=2"><span class="sym" aria-hidden="true">×</span><span class="qs-t"><strong>Times tables</strong><small>2s to 10s</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="mul2" aria-label="Copy link: Times tables, 2s to 10s">Copy link</button></li><li><a class="qs-go" data-quick="mul3" href="../?op=multiply&amp;level=3"><span class="sym" aria-hidden="true">×</span><span class="qs-t"><strong>Times tables</strong><small>Up to 12 × 12</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="mul3" aria-label="Copy link: Times tables, Up to 12 × 12">Copy link</button></li><li><a class="qs-go" data-quick="div2" href="../?op=divide&amp;level=2"><span class="sym" aria-hidden="true">÷</span><span class="qs-t"><strong>Division</strong><small>2s to 10s</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="div2" aria-label="Copy link: Division, 2s to 10s">Copy link</button></li><li><a class="qs-go" data-quick="fracAdd" href="../?op=add&amp;level=2&amp;numbers=frac"><span class="sym" aria-hidden="true">½</span><span class="qs-t"><strong>Fractions</strong><small>Adding ½ + ¼</small></span><span class="qs-arrow" aria-hidden="true">Start ›</span></a><button type="button" class="qs-copy" data-quick="fracAdd" aria-label="Copy link: Fractions, Adding ½ + ¼">Copy link</button></li></ul>
+      <p class="qs-note">1-minute rounds. Scores count for the Hall of Fame.</p>
+      <p class="sr-only" id="qsCopied" role="status" aria-live="polite"></p>
+      <details class="custom" id="pCustom">
+        <summary><span>Build your own<small>Pick the facts, level, focus and timer</small></span></summary>
+        <div class="cbody">
+          <h3 class="cgroup">What</h3>
+          <div class="crow"><span class="clabel" id="pOpLabel">Math</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pOpLabel" id="pOp"><button type="button" data-mode="add" aria-pressed="false" aria-label="Addition">+</button><button type="button" data-mode="subtract" aria-pressed="false" aria-label="Subtraction">−</button><button type="button" data-mode="multiply" aria-pressed="false" aria-label="Multiplication">×</button><button type="button" data-mode="divide" aria-pressed="false" aria-label="Division">÷</button><button type="button" data-mode="smarty" aria-pressed="false" aria-label="Mixed">Mix</button></div></div></div>
+          <div class="crow"><span class="clabel" id="pNumLabel">Numbers</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pNumLabel" id="pNum"><button type="button" data-numbers="whole" aria-pressed="false">Whole</button><button type="button" data-numbers="frac" aria-pressed="false">Fractions</button><button type="button" data-numbers="dec" aria-pressed="false">Decimals</button></div></div></div>
+          <div class="crow"><span class="clabel" id="pLvlLabel">Level</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pLvlLabel" id="pLvl"><button type="button" data-level="1" aria-pressed="false" aria-label="Level 1">1</button><button type="button" data-level="2" aria-pressed="false" aria-label="Level 2">2</button><button type="button" data-level="3" aria-pressed="false" aria-label="Level 3">3</button></div><p class="chint" id="pLvlHint" aria-live="polite"></p></div></div>
+          <div class="crow" id="pFocusField"><span class="clabel" id="pFocusLabel">Focus</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pFocusLabel" id="pFocus"><button type="button" data-focus="level" aria-pressed="false" aria-label="All facts at this level">All</button><button type="button" data-focus="table" aria-pressed="false">One table</button><button type="button" data-focus="fact" aria-pressed="false">One number</button><button type="button" data-focus="range" aria-pressed="false" aria-label="Custom number range">Range</button></div><div class="subrow" id="pTableRow" hidden><label for="pTable">Table</label><select id="pTable"><option value="2">2s</option><option value="3">3s</option><option value="4">4s</option><option value="5">5s</option><option value="6">6s</option><option value="7">7s</option><option value="8">8s</option><option value="9">9s</option><option value="10">10s</option><option value="11">11s</option><option value="12">12s</option></select></div><div class="subrow" id="pFactRow" hidden><label for="pFact" id="pFactLabel">Number</label><select id="pFact"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div><div class="subrow" id="pRangeRow" hidden><label for="pLo">From</label><input id="pLo" class="numin" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="10"><label for="pHi">to</label><input id="pHi" class="numin" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="99"></div><p class="hint notice" id="pRangeErr" role="alert" hidden>Use 0 to 999, smaller number first.</p></div></div>
+          <h3 class="cgroup">Timer</h3>
+          <div class="crow"><span class="clabel" id="pClockLabel">Mode</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pClockLabel" id="pClock"><button type="button" data-clock="timed" aria-pressed="false">Timed</button><button type="button" data-clock="practice" aria-pressed="false">No clock</button><button type="button" data-clock="missed" aria-pressed="false" aria-label="Missed questions">Misses</button></div></div></div>
+          <div class="crow" id="pLenRow"><span class="clabel" id="pLenLabel">Length</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pLenLabel" id="pLen"><button type="button" data-len="30" aria-pressed="false" aria-label="30 seconds">30s</button><button type="button" data-len="60" aria-pressed="false" aria-label="1 minute">1 min</button><button type="button" data-len="120" aria-pressed="false" aria-label="2 minutes">2 min</button><button type="button" data-len="300" aria-pressed="false" aria-label="5 minutes">5 min</button></div></div></div>
+          <div class="crow" id="pCountRow" hidden><span class="clabel" id="pCountLabel">Problems</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pCountLabel" id="pCount"><button type="button" data-count="10" aria-pressed="false" aria-label="10 problems">10</button><button type="button" data-count="20" aria-pressed="false" aria-label="20 problems">20</button><button type="button" data-count="30" aria-pressed="false" aria-label="30 problems">30</button><button type="button" data-count="50" aria-pressed="false" aria-label="50 problems">50</button></div></div></div>
+          <div class="crow" id="pScopeRow" hidden><span class="clabel" id="pScopeLabel">Misses</span><div class="cctl"><div class="pseg" role="group" aria-labelledby="pScopeLabel" id="pScope"><button type="button" data-scope="here" aria-pressed="false">This setup</button><button type="button" data-scope="all" aria-pressed="false" aria-label="All of the student&rsquo;s misses">All misses</button></div></div></div>
+          <div class="sumbar" aria-live="polite">
             <p class="summary"><strong id="pSummary"></strong></p>
-            <p class="muted small" id="pNote"></p>
+            <p class="small" id="pNote"></p>
           </div>
-          <div class="cta">
-            <a class="btn primary big" id="pStart" href="../">Start a round</a>
+          <div class="cta2">
+            <a class="btn primary big" id="pStart" href="../">Start</a>
             <button type="button" class="btn ghost big" id="pCopy">Copy link</button>
           </div>
-          <label class="small muted" for="pLink">Link that opens the kids&rsquo; page with this setup</label>
-          <input id="pLink" class="linkbox" type="text" readonly spellcheck="false" autocomplete="off">
+          <div id="pLinkRow" hidden>
+            <label class="small muted" for="pLink">Link to this setup</label>
+            <input id="pLink" class="linkbox" type="text" readonly spellcheck="false" autocomplete="off">
+          </div>
           <p class="small muted" id="pCopied" role="status" aria-live="polite"></p>
         </div>
-      </div>
-      <div class="field printbox">
-        <h3 class="label" id="pPrintLabel">Printable worksheets</h3>
-        <p class="muted small">Uses the operation, numbers, level and focus above. Each sheet has fresh problems; the answer keys print after the last sheet.</p>
-        <div class="subrow">
-          <label for="pSheets">Sheets</label><select id="pSheets"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
-          <label for="pPer">Problems per sheet</label><select id="pPer"><option value="20">20</option><option value="40">40</option><option value="60">60</option></select>
-          <button type="button" class="btn primary" id="pPrint">Print worksheets + answer keys</button>
+      </details>
+    </section>
+    <section class="tp" id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0">
+      <div class="card printcard">
+        <h2 class="tp-h">Print worksheets</h2>
+        <p class="prsum"><span class="muted">Facts:</span> <strong id="prSummary">Addition, level 1</strong> <button type="button" class="linkbtn" id="prChange">Change</button></p>
+        <div class="prgrid">
+          <div><label class="clabel" for="pSheets">Sheets</label><select id="pSheets"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+          <div><label class="clabel" for="pPer">Problems each</label><select id="pPer"><option value="20">20</option><option value="40">40</option><option value="60">60</option></select></div>
         </div>
+        <button type="button" class="btn primary big wide-btn" id="pPrint">Print sheets + answer keys</button>
+        <p class="small muted">New problems on every sheet. Answer keys print last.</p>
       </div>
     </section>
-    <h2>Ideas for the classroom</h2>
-    <ul>
-      <li><strong>Warm-up:</strong> one timed round at the start of class. Students write down their score and try to beat it tomorrow.</li>
-      <li><strong>Targeted practice:</strong> set up a round above and use <em>Copy link</em> to share it, for example <a href="../?op=multiply&amp;table=7&amp;clock=practice&amp;level=3">the 7s table</a> or <a href="../?numbers=frac&amp;op=add&amp;level=2">adding fractions with unlike denominators</a>. The link opens the kids&rsquo; page with exactly those settings. Any setting on the guide pages has its own link too.</li>
-      <li><strong>Missed questions:</strong> choose <em>Missed questions</em> as the clock, or press <em>Redo my misses</em> after a round. Each student gets a round of only the facts they missed lately, and a fact drops off once they get it right twice in a row.</li>
-      <li><strong>Paper drills:</strong> print several worksheets at once, with answer keys, for days without devices. See also <a href="../printable-math-worksheets/">printable worksheets</a>.</li>
-      <li><strong>Projector:</strong> run practice mode on the board and have the class answer together.</li>
-    </ul>
-    <h2>For parents and homeschoolers</h2>
-    <p>Five minutes a day, a few rounds, is plenty. Kids compete with their own best score rather than other people, and the progress chart shows improvement over time. Each device keeps its own progress, so siblings can use separate devices or browsers. If you are just getting started, see <a href="../basic-math-for-kids/">basic math for kids</a> or the <a href="../math-facts-practice-by-grade/">grade-by-grade practice guide</a>. When your child is ready for a new level, set it up above and tap <em>Start a round</em>.</p>
-    <h2>What counts for bests and the Hall of Fame</h2>
-    <p>Only standard 1-minute rounds at a level count: no single-table focus, no custom numbers, no other round length. That keeps every score on the Hall of Fame comparable. Practice rounds, 30-second, 2-minute and 5-minute rounds, and focused rounds are for learning, and are never added to the Hall of Fame.</p>
-    <h2>Questions</h2>
-    <h3>Is One Minute Math really free?</h3>
-    <p>Yes. There are no ads, no paid tier, no accounts and no in-app purchases.</p>
-    <h3>Do students need an account or email?</h3>
-    <p>No. Nobody signs in. Progress and personal bests are saved only in the browser on that device.</p>
-    <h3>What data does the site collect?</h3>
-    <p>No cookies and no personal data. A privacy-friendly counter (GoatCounter) records anonymous visit totals. The Hall of Fame stores only 3-letter initials and a score, and only if a player chooses to add them. The one exception is the &quot;Want something added?&quot; form on this page: it sends only what you type to the site owner, and the email address is optional and used only to reply.</p>
-    <h3>What grades is it for?</h3>
-    <p>Addition and subtraction facts fit grades 1–2, times tables and division grades 3–4, fractions, mixed numbers and decimals grades 4–7, and anyone who wants to stay sharp.</p>
-    <h3>Does it work on Chromebooks, iPads and phones?</h3>
-    <p>Yes. It runs in any modern browser. On phones and tablets the number keyboard opens automatically.</p>
-    <h3>Can I print worksheets?</h3>
-    <p>Yes. Any setting prints as a worksheet with an answer key, with a fresh set of problems every time. On the parents and teachers page you can print up to 10 sheets at once, with 20, 40 or 60 problems each.</p>
-    <section class="card fbcard" id="feedback" aria-labelledby="fbTitle">
+    </div>
+    <section class="tp" id="tips" role="tabpanel" aria-labelledby="tab-tips" tabindex="0">
+      <h2 class="tp-h">In class</h2>
+      <ul class="tips">
+        <li><strong>Warm-up.</strong> One timed round. Write down the score. Beat it tomorrow.</li>
+        <li><strong>Share a link.</strong> Set up a round, tap <em>Copy link</em>, post it to your class page. It opens with your settings.</li>
+        <li><strong>Fix the misses.</strong> Timer &rarr; <em>Misses</em> gives each kid only the facts they missed. A fact drops off after 2 right in a row.</li>
+        <li><strong>No devices?</strong> Print sheets with answer keys.</li>
+        <li><strong>Projector.</strong> Run <em>No clock</em> on the board and answer as a class.</li>
+      </ul>
+      <h2 class="tp-h">At home</h2>
+      <ul class="tips">
+        <li><strong>5 minutes a day.</strong> A few short rounds beat one long session.</li>
+        <li><strong>Race your own best.</strong> The chart shows progress over time.</li>
+        <li><strong>One device per kid.</strong> Progress is saved per device or browser.</li>
+        <li><strong>Just starting?</strong> See <a href="../basic-math-for-kids/">basic math for kids</a> or <a href="../math-facts-practice-by-grade/">levels by grade</a>.</li>
+      </ul>
+      <h2 class="tp-h">Hall of Fame</h2>
+      <p>Only standard 1-minute rounds count. Focused, custom, untimed and other-length rounds don&rsquo;t, so every score is fair.</p>
+      <h2 class="tp-h">Questions</h2>
+      <div class="faq">
+        <details><summary>Is One Minute Math really free?</summary><p>Yes. No ads, no paid tier, no accounts, no in-app purchases.</p></details>
+        <details><summary>Do students need an account or email?</summary><p>No. Nobody signs in. Progress and best scores stay in the browser on that device.</p></details>
+        <details><summary>What data does the site collect?</summary><p>No cookies and no personal data. GoatCounter counts anonymous visits. The Hall of Fame stores only 3-letter initials and a score, and only if a player adds them. The &quot;Want something added?&quot; form sends only what you type to the site owner; the email is optional and only used to reply.</p></details>
+        <details><summary>What grades is it for?</summary><p>Addition and subtraction: grades 1–2. Times tables and division: grades 3–4. Fractions, mixed numbers and decimals: grades 4–7. And anyone who wants to stay sharp.</p></details>
+        <details><summary>Does it work on Chromebooks, iPads and phones?</summary><p>Yes, in any modern browser. Phones and tablets open the number keyboard.</p></details>
+        <details><summary>Can I print worksheets?</summary><p>Yes. Print up to 10 sheets at once, with 20, 40 or 60 problems each and answer keys. Every sheet gets new problems.</p></details>
+      </div>
+    </section>
+    <section class="tp" id="ask" role="tabpanel" aria-labelledby="tab-ask" tabindex="0">
+      <div class="card fbcard" id="feedback">
       <h2 id="fbTitle">Want something added?</h2>
-      <p class="fb-lead">Tell us what would make One Minute Math more useful for your classroom or home: a new kind of problem, a setting, a printout. Every message is read.</p>
+      <p class="fb-lead">A new problem type? A setting? A printout? Tell us. We read every message.</p>
       <form id="fbForm" novalidate data-endpoint="https://omm-feedback.hiredrep.workers.dev">
         <div class="field">
-          <label class="label" for="fbMsg">Your idea or request</label>
-          <textarea id="fbMsg" name="message" rows="5" maxlength="2000" required aria-describedby="fbCount fbErr"></textarea>
+          <label class="label" for="fbMsg">Your idea</label>
+          <textarea id="fbMsg" name="message" rows="4" maxlength="2000" required aria-describedby="fbCount fbErr"></textarea>
           <div class="fb-meta"><span id="fbCount" aria-live="off">0 / 2000</span></div>
         </div>
-        <div class="field">
-          <label class="label" for="fbRole">I am a <span class="opt">(optional)</span></label>
-          <select id="fbRole" name="role"><option value="">Prefer not to say</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="homeschooler">Homeschooler</option><option value="student">Student</option><option value="other">Other</option></select>
-        </div>
-        <div class="field">
-          <label class="label" for="fbEmail">Email for a reply <span class="opt">(optional)</span></label>
-          <input id="fbEmail" name="email" type="email" maxlength="200" autocomplete="off" inputmode="email" aria-describedby="fbEmailHelp">
-          <p class="fb-help" id="fbEmailHelp">Only used to reply to you. Leave it blank if you don&rsquo;t need an answer.</p>
+        <div class="fb-two">
+          <div class="field">
+            <label class="label" for="fbRole">I am a <span class="opt">(optional)</span></label>
+            <select id="fbRole" name="role"><option value="">Prefer not to say</option><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="homeschooler">Homeschooler</option><option value="student">Student</option><option value="other">Other</option></select>
+          </div>
+          <div class="field">
+            <label class="label" for="fbEmail">Email <span class="opt">(optional)</span></label>
+            <input id="fbEmail" name="email" type="email" maxlength="200" autocomplete="off" inputmode="email" aria-describedby="fbEmailHelp">
+            <p class="fb-help" id="fbEmailHelp">Only used to reply to you.</p>
+          </div>
         </div>
         <div class="fb-hp" aria-hidden="true"><label for="fbWeb">Leave this empty</label><input id="fbWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="fb-error" id="fbErr" role="alert" hidden></p>
         <div class="fb-actions"><button type="submit" class="btn primary big" id="fbSend">Send</button></div>
-        <p class="fb-privacy">Your message goes to the site owner and nowhere else. Nothing else is collected: no name, no account, no cookies, and we don&rsquo;t store your IP address. Please don&rsquo;t include children&rsquo;s names or other personal details.</p>
+        <p class="fb-privacy">Goes only to the site owner. No name, no account, no cookies, and we don&rsquo;t store your IP address. Please leave out children&rsquo;s names.</p>
       </form>
       <div class="fb-thanks" id="fbThanks" role="status" tabindex="-1" hidden>
         <h3>Thank you!</h3>
-        <p>Your message was sent. We read every one, and the good ideas get built.</p>
+        <p>Sent. We read every one, and the good ideas get built.</p>
         <button type="button" class="btn ghost" id="fbAgain">Send another</button>
       </div>
+      </div>
     </section>
-
 
   </main>
   <footer class="site-footer">
@@ -174,6 +176,7 @@
   <script src="../static/js/problems.js" defer></script>
   <script src="../static/js/sheet.js" defer></script>
   <script src="../static/js/panel.js" defer></script>
+  <script src="../static/js/tabs.js" defer></script>
   <script src="../static/js/feedback.js" defer></script>
   <script data-goatcounter="https://oneminmath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,4 +1,4 @@
-// Parents & teachers page: set up a round, share a link, or print worksheets.
+// Parents & teachers page: quick starts, "Build your own" round, share a link, or print worksheets.
 // Everything stays in this browser. The only thing stored is the last choices made here (localStorage "omm.panel").
 // "Start a round" and "Copy link" use the same link format the kids' page reads (see applyPreset in app.js).
 (function () {
@@ -16,6 +16,7 @@
     "fracAdd": { mode: "add", level: 2, numbers: "frac" }, "decAdd": { mode: "add", level: 1, numbers: "dec" },
     "plus7": { mode: "add", level: 1, focus: "fact", fact: 7 }
   };
+  const quickState = (k) => Object.assign({}, st, { focus: "level", numbers: "whole", clock: "timed", len: 60 }, QUICK[k]);
   const inSet = (v, arr, d) => (arr.includes(v) ? v : d);
   const int = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) && v >= lo && v <= hi ? v : d; };
 
@@ -74,24 +75,30 @@
 
   function summary(s) {
     const parts = [`${S.labelFor(s.mode, s.numbers)}, level ${s.level}`];
-    if (s.clock === "missed") { parts.push(s.scope === "all" ? "all my missed questions, no clock" : "missed questions for this choice, no clock"); return parts.join(" · "); }
+    if (s.clock === "missed") { parts.push(s.scope === "all" ? "all misses, no clock" : "misses for this setup, no clock"); return parts.join(" · "); }
     const f = effFocus(s);
     if (f === "table") parts.push(`${s.table}s table`);
     else if (f === "fact") parts.push(s.mode === "add" ? `${s.fact} + ? facts` : `? − ${s.fact} facts`);
     else if (f === "range") { const r = rangeVals(s); parts.push(r ? `numbers ${r[0]} to ${r[1]}` : "numbers: enter a range"); }
-    parts.push(s.clock === "practice" ? `practice, ${s.count} problems, no clock` : lenText(s.len));
+    parts.push(s.clock === "practice" ? `${s.count} problems, no clock` : lenText(s.len));
+    return parts.join(" · ");
+  }
+  // what a worksheet prints: the facts only (no timer)
+  function sheetText(s) {
+    const parts = [`${S.labelFor(s.mode, s.numbers)}, level ${s.level}`], f = effFocus(s);
+    if (f === "table") parts.push(`${s.table}s table`);
+    else if (f === "fact") parts.push(s.mode === "add" ? `${s.fact} + ?` : `? − ${s.fact}`);
+    else if (f === "range") { const r = rangeVals(s); parts.push(r ? `${r[0]} to ${r[1]}` : "enter a range"); }
     return parts.join(" · ");
   }
   const standard = (s) => s.clock === "timed" && s.len === 60 && effFocus(s) === "level";
 
   const press = (sel, test) => root.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(test(b))));
   function render() {
-    press("#pOp .tile", (b) => b.dataset.mode === st.mode);
+    press("#pOp button", (b) => b.dataset.mode === st.mode);
     press("#pNum button", (b) => b.dataset.numbers === st.numbers);
-    root.querySelectorAll("#pLvl .level").forEach((b) => {
-      b.setAttribute("aria-pressed", String(+b.dataset.level === st.level));
-      b.querySelector("small").textContent = P.levelText(st.mode, +b.dataset.level, st.numbers);
-    });
+    press("#pLvl button", (b) => +b.dataset.level === st.level);
+    $("pLvlHint").textContent = P.levelText(st.mode, st.level, st.numbers);
     const missed = st.clock === "missed", f = effFocus(st);
     // focus choices that fit this operation
     $("pFocusField").hidden = missed || !(tableOk(st) || addSub(st));
@@ -102,7 +109,7 @@
     });
     $("pTableRow").hidden = f !== "table"; $("pFactRow").hidden = f !== "fact"; $("pRangeRow").hidden = f !== "range";
     $("pTable").value = String(st.table); $("pFact").value = String(st.fact);
-    $("pFactLabel").textContent = st.mode === "add" ? "Add this number to others (7 + ?)" : "Subtract this number (? − 7)";
+    $("pFactLabel").textContent = st.mode === "add" ? "Add (n + ?)" : "Take away (? − n)";
     if (document.activeElement !== $("pLo")) $("pLo").value = st.lo;
     if (document.activeElement !== $("pHi")) $("pHi").value = st.hi;
     const rangeBad = f === "range" && !missed && !rangeVals(st);
@@ -115,9 +122,10 @@
     $("pSheets").value = String(st.sheets); $("pPer").value = String(Math.min(st.per, st.numbers === "frac" ? 40 : 60));
     $("pSummary").textContent = summary(st);
     $("pNote").textContent = missed
-      ? "Missed questions are remembered on the device the student uses, so this link works best on their own device."
-      : standard(st) ? "A standard 1-minute round: scores count for personal bests and the Hall of Fame."
-        : "A custom round: it is not added to personal bests or the Hall of Fame, so those scores stay comparable.";
+      ? "Uses the misses saved on the kid’s own device."
+      : standard(st) ? "★ Counts for best scores and the Hall of Fame."
+        : "Practice only: not added to best scores or the Hall of Fame.";
+    $("prSummary").textContent = sheetText(st);
     const ok = valid(st), link = linkFor(st);
     $("pLink").value = link;
     const go = $("pStart");
@@ -136,7 +144,18 @@
   on("pLen", (b) => set({ len: +b.dataset.len }));
   on("pCount", (b) => set({ count: +b.dataset.count }));
   on("pScope", (b) => set({ scope: b.dataset.scope }));
-  on("pQuick", (b) => set(Object.assign({ focus: "level", numbers: "whole", clock: "timed", len: 60 }, QUICK[b.dataset.quick])));
+  // quick starts: the row is a plain link to the kids' page (works without JS); tapping it also remembers the choice here,
+  // so Print uses it next time. The small button copies that row's link.
+  $("pQuick").addEventListener("click", async (e) => {
+    const go = e.target.closest("a.qs-go"), cp = e.target.closest("button.qs-copy");
+    if (go && QUICK[go.dataset.quick]) { Object.assign(st, quickState(go.dataset.quick)); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) { /* fine */ } return; }
+    if (!cp || !QUICK[cp.dataset.quick]) return;
+    const link = linkFor(quickState(cp.dataset.quick));
+    const ok = await copyText(link);
+    cp.textContent = ok ? "Copied" : "Copy failed";
+    $("qsCopied").textContent = ok ? "Link copied: " + link : "Could not copy. Open the round and copy its address.";
+    setTimeout(() => { cp.textContent = "Copy link"; }, 1600);
+  });
   $("pTable").addEventListener("change", () => set({ table: +$("pTable").value }));
   $("pFact").addEventListener("change", () => set({ fact: +$("pFact").value }));
   for (const id of ["pLo", "pHi"]) $(id).addEventListener("input", () => set({ lo: $("pLo").value, hi: $("pHi").value }));
@@ -144,11 +163,25 @@
   $("pPer").addEventListener("change", () => set({ per: +$("pPer").value }));
   $("pStart").addEventListener("click", (e) => { if (!valid(st)) e.preventDefault(); });
   $("pLink").addEventListener("focus", () => $("pLink").select());
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* fall back below */ }
+    try {
+      const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
   $("pCopy").addEventListener("click", async () => {
-    const link = $("pLink").value; let done = false;
-    try { await navigator.clipboard.writeText(link); done = true; } catch (e) { /* fall back below */ }
-    if (!done) { try { $("pLink").focus(); $("pLink").select(); done = document.execCommand("copy"); } catch (e) { /* ignore */ } }
-    $("pCopied").textContent = done ? "Link copied. Paste it in a message, a class page or a QR code." : "Select the link above and copy it.";
+    const link = $("pLink").value;
+    $("pLinkRow").hidden = false;
+    const done = await copyText(link);
+    if (!done) { $("pLink").focus(); $("pLink").select(); }
+    $("pCopied").textContent = done ? "Link copied. Paste it in a message, class page or QR code." : "Select the link above and copy it.";
+  });
+  $("prChange").addEventListener("click", () => {
+    $("pCustom").open = true;
+    if (window.OMM.Tabs) window.OMM.Tabs.show("practice");
+    $("pCustom").scrollIntoView({ block: "start" });
+    const b = root.querySelector('#pOp [aria-pressed="true"]'); if (b) b.focus({ preventScroll: true });
   });
   $("pPrint").addEventListener("click", () => {
     const f = effFocus(st), r = rangeVals(st);
@@ -156,5 +189,5 @@
     S.print({ mode: st.mode, level: st.level, numbers: st.numbers, table: f === "table" ? st.table : null, fact: f === "fact" ? st.fact : null, range: f === "range" ? r : null, sheets: st.sheets, per: st.per });
   });
   render();
-  window.OMM.Panel = { state: st, set, query: () => query(st).toString() }; // for tests
+  window.OMM.Panel = { state: st, set, query: () => query(st).toString(), quickLink: (k) => linkFor(quickState(k)) }; // for tests
 })();
