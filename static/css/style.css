@@ -401,3 +401,22 @@ details.custom > summary:focus-visible { outline: 3px solid var(--accent); outli
   .pseg button { font-size: .84rem; padding: 6px 2px; }
 }
 @media (max-width: 359px) { .pseg button { white-space: normal; line-height: 1.15; } }
+
+/* custom-request callout (parents & teachers page) */
+.fb-promo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 0; padding: 16px 18px; background: var(--accent-soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); box-sizing: border-box; }
+.fb-promo-text { min-width: 0; }
+.guide .fb-promo p { margin: 0; line-height: 1.35; }
+.guide .fb-promo .fb-promo-title { color: var(--ink); font-weight: 700; font-size: 1.05rem; text-wrap: balance; }
+.guide .fb-promo .fb-promo-sub { color: var(--ink); font-size: .92rem; margin-top: 3px; }
+.fb-promo-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; box-sizing: border-box; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.fb-promo-btn:hover { text-decoration: underline; }
+.fb-promo-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.fbcard textarea { scroll-margin-top: 88px; }
+.fbcard textarea::placeholder { color: var(--muted); opacity: 1; }
+@media (max-width: 639px) {
+  .fb-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 12px 14px; margin-top: 20px; }
+  .fb-promo-text { display: contents; }
+  .guide .fb-promo .fb-promo-title { grid-column: 1 / -1; font-size: 1rem; }
+  .guide .fb-promo .fb-promo-sub { margin: 0; font-size: .9rem; }
+  .fb-promo-btn { padding: 8px 14px; font-size: .94rem; }
+}
